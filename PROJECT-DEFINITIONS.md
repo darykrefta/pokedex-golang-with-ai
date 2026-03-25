@@ -1,5 +1,3 @@
-Sim — a melhor forma de montar esse projeto é usar TDD desde o início, com testes unitários primeiro, e organizar a API por camadas claras: domínio, casos de uso, transporte HTTP e persistência em memória. A separação entre entidade, use case, repositório e camada HTTP segue o padrão de Clean Architecture e ajuda a manter o projeto testável, coeso e fácil de evoluir com Gin depois. [dev](https://dev.to/leapcell/clean-architecture-in-go-a-practical-guide-with-go-clean-arch-51h7)
-
 ## Escopo
 
 A Pokedex aqui é uma API REST simples para cadastro, consulta, atualização e remoção de Pokémons, usando JSON como formato de entrada e saída e armazenamento inicial em memória via slice. Para a camada HTTP, o Gin oferece binding e validação de payloads JSON, o que combina bem com contratos explícitos de request/response. [oneuptime](https://oneuptime.com/blog/post/2026-02-03-gin-binding-validation/view)
@@ -175,7 +173,7 @@ Antes de escrever qualquer implementação, o primeiro passo é definir os teste
 
 ## Definições técnicas
 
-Para manter o projeto limpo, eu usaria estas decisões:
+Para manter o projeto limpo:
 
 - `domain` não conhece Gin, JSON, slice nem detalhes de transporte.
 - `usecase` conhece apenas interfaces e DTOs.
@@ -184,5 +182,3 @@ Para manter o projeto limpo, eu usaria estas decisões:
 - `tests` usam doubles simples do repositório para testar regra sem depender de HTTP.
 
 Também vale padronizar respostas de erro em JSON, porque isso torna o contrato previsível para clientes e segue boas práticas de APIs REST com mensagens consistentes. No Gin, a validação de body, URI e query string pode ser feita com binding em structs dedicadas, o que evita espalhar regras de entrada pelos handlers. [gin-gonic](https://gin-gonic.com/ar/docs/examples/binding-and-validation/)
-
-Posso seguir no próximo passo com o blueprint dos testes unitários primeiro, arquivo por arquivo, sem ainda escrever a implementação.
